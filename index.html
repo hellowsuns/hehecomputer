@@ -7,32 +7,27 @@
 
 <style>
 :root{
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-right: env(safe-area-inset-right, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-left: env(safe-area-inset-left, 0px);
-
   --kokoa-w: 760px;
   --kokoa-h: 920px;
 
-  --top-h: 110px;     /* ✅ 채팅방 상단 110 */
-  --bottom-h: 180px;  /* 채팅방 하단 180 */
+  --top-h: 110px;
+  --bottom-h: 180px;
 }
 
 *{ box-sizing:border-box; }
+html, body{ height:100%; }
 
 body{
   margin:0;
-  height:100vh;
   overflow:hidden;
   font-family: system-ui,-apple-system,"Noto Sans KR",sans-serif;
-  -webkit-tap-highlight-color: transparent;
+  background:#000;
 }
 
-/* ===== 로그인 화면 (Windows 11) ===== */
+/* ===== 로그인 화면 ===== */
 .lock-screen{
   position:fixed; inset:0;
-  background: url("lock.jpg") center/cover no-repeat;
+  background: url("./lock.jpg") center/cover no-repeat;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -41,40 +36,35 @@ body{
 .lock-screen::before{
   content:"";
   position:absolute; inset:0;
-  background: linear-gradient(to bottom, rgba(0,0,0,.2), rgba(0,0,0,.35));
-  backdrop-filter: blur(14px) saturate(1.15);
+  background: linear-gradient(to bottom, rgba(0,0,0,.25), rgba(0,0,0,.4));
+  backdrop-filter: blur(14px);
 }
 
-.lock-ui{
-  position:relative;
-  width:min(520px, 100%);
-  z-index:1;
-  color:#fff;
-}
 .lock-card{
-  padding:26px 22px 22px;
+  position:relative;
+  z-index:1;
+  width:min(520px, 92vw);
+  padding:28px 22px;
   border-radius:28px;
-  background: rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.24);
-  backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow:0 30px 90px rgba(0,0,0,.45);
   text-align:center;
+  color:#fff;
+  background: rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(18px);
+  box-shadow:0 30px 90px rgba(0,0,0,.5);
 }
 .profile{
   width:86px;height:86px;
   margin:0 auto 16px;
   border-radius:50%;
-  background: rgba(255,255,255,.18);
-  border:1px solid rgba(255,255,255,.24);
+  background: rgba(255,255,255,.2);
   display:grid;place-items:center;
+  font-size:34px;
 }
-.profile span{ font-size:34px; }
-
 .lock-title{
   font-size:20px;
   font-weight:900;
   margin-bottom:18px;
-  letter-spacing:.5px;
 }
 
 .lock-row{
@@ -88,20 +78,21 @@ body{
   padding:12px 14px;
   font-size:16px;
   border-radius:14px;
-  border:1px solid rgba(255,255,255,.22);
-  background: rgba(0,0,0,.22);
+  border:none;
+  background: rgba(0,0,0,.3);
   color:#fff;
+  outline:none;
 }
 .lock-row button{
   padding:12px 16px;
   border-radius:14px;
-  border:1px solid rgba(255,255,255,.22);
-  background: rgba(255,255,255,.12);
+  border:none;
+  background: rgba(255,255,255,.2);
   color:#fff;
   font-weight:800;
   cursor:pointer;
 }
-.lock-row button:hover{ background: rgba(255,255,255,.18); }
+.lock-row button:hover{ background: rgba(255,255,255,.28); }
 
 .lock-error{
   display:none;
@@ -111,32 +102,26 @@ body{
 .lock-hint{
   display:none;
   margin-top:12px;
-  padding:12px 14px;
+  padding:12px;
   border-radius:16px;
   background: rgba(0,0,0,.25);
-  border:1px solid rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.2);
   font-weight:900;
-  letter-spacing:.4px;
 }
 .lock-sub{
-  margin-top:12px;
+  margin-top:10px;
   font-size:12px;
   opacity:.75;
 }
 
-/* ===== 바탕화면 (✅ 이미지 안 잘리게 contain) ===== */
+/* ===== 바탕화면 ===== */
 .desktop{
   width:100vw;
   height:100vh;
   position:relative;
-
-  background-image: url("desktop.jpg");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: contain;   /* ✅ 창에 맞춰 전체 보이게 */
-  background-color: #0f1115;  /* ✅ 남는 여백 보정 */
+  background: url("./desktop.jpg") center/contain no-repeat;
+  background-color:#0f1115;
 }
-
 .center-btn{
   position:absolute; inset:0;
   display:flex;
@@ -144,30 +129,29 @@ body{
   justify-content:center;
 }
 
-/* ===== 마우스 클릭 UI ===== */
+/* ===== 클릭 UI ===== */
 .click-ui{
-  position:relative;
   display:flex;
-  align-items:flex-start;
   gap:12px;
   cursor:pointer;
-  user-select:none;
+  align-items:flex-start;
 }
 .mouse-cursor{
   font-size:42px;
-  filter: drop-shadow(0 8px 20px rgba(0,0,0,.45));
-  animation: clickFloat 2.2s ease-in-out infinite;
+  animation: float 2.2s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-6px); }
 }
 .click-bubble{
   position:relative;
-  background: rgba(0,0,0,.6);
+  background: rgba(0,0,0,.65);
   color:#fff;
   padding:14px 18px;
   border-radius:18px;
   backdrop-filter: blur(10px);
-  box-shadow: 0 18px 45px rgba(0,0,0,.45);
   border:1px solid rgba(255,255,255,.25);
-  min-width:220px;
 }
 .click-bubble::before{
   content:"";
@@ -176,23 +160,11 @@ body{
   top:20px;
   width:12px;
   height:12px;
-  background: rgba(0,0,0,.6);
+  background: rgba(0,0,0,.65);
   transform: rotate(45deg);
-  border-left:1px solid rgba(255,255,255,.25);
-  border-bottom:1px solid rgba(255,255,255,.25);
 }
-.click-title{
-  font-size:15px;
-  font-weight:900;
-}
-.click-sub{
-  font-size:13px;
-  opacity:.85;
-}
-@keyframes clickFloat{
-  0%,100%{ transform: translateY(0); }
-  50%{ transform: translateY(-6px); }
-}
+.click-title{ font-weight:900; font-size:15px; }
+.click-sub{ font-size:13px; opacity:.85; }
 
 /* ===== 코코아톡 팝업 ===== */
 .overlay{
@@ -201,18 +173,16 @@ body{
   display:none;
   align-items:center;
   justify-content:center;
-  padding:14px;
   z-index:1000;
 }
 .overlay.show{ display:flex; }
 
 .kokoa{
-  width:min(var(--kokoa-w),100%);
-  height:min(var(--kokoa-h),100%);
+  width:min(var(--kokoa-w), 100%);
+  height:min(var(--kokoa-h), 100%);
   background:#f5f6f7;
   border-radius:20px;
   overflow:hidden;
-  box-shadow:0 20px 60px rgba(0,0,0,.45);
   display:flex;
   flex-direction:column;
   position:relative;
@@ -220,51 +190,50 @@ body{
 
 .close{
   position:absolute;
-  top:10px;right:10px;
-  width:40px;height:40px;
+  top:10px; right:10px;
+  width:40px; height:40px;
   border-radius:14px;
-  background: rgba(255,255,255,.8);
-  display:grid;place-items:center;
+  background: rgba(255,255,255,.85);
+  display:grid; place-items:center;
   font-weight:900;
   cursor:pointer;
+  z-index:10;
 }
 
 .kokoa-top{
   height:var(--top-h);
   flex:0 0 var(--top-h);
   background:#fff;
-  border-bottom:1px solid #ddd;
 }
 .kokoa-bottom{
   height:var(--bottom-h);
   flex:0 0 var(--bottom-h);
   background:#fff;
-  border-top:1px solid #ddd;
 }
 .kokoa-top img,
 .kokoa-bottom img{
   width:100%;
   height:100%;
-  object-fit:contain; /* ✅ 이미지 잘림 방지 */
+  object-fit:contain;
 }
 
 .kokoa-body{
   flex:1;
   overflow-y:auto;
-  background:#b7c7da;
+  background:#B5C6D6; /* ✅ 상단 하늘색과 동일 */
 }
 .kokoa-body img{
   width:100%;
   height:auto;
 }
 
-/* 모바일 대응 */
+/* 모바일 */
 @media (max-height:740px){
   :root{
-    --top-h:100px;
-    --bottom-h:150px;
-    --kokoa-h:92vh;
-    --kokoa-w:92vw;
+    --kokoa-w: 92vw;
+    --kokoa-h: 92vh;
+    --top-h: 100px;
+    --bottom-h: 150px;
   }
 }
 </style>
@@ -274,30 +243,26 @@ body{
 
 <!-- 로그인 -->
 <div class="lock-screen" id="lockScreen">
-  <div class="lock-ui">
-    <div class="lock-card">
-      <div class="profile"><span>👤</span></div>
+  <div class="lock-card">
+    <div class="profile">👤</div>
+    <div class="lock-title">황해해</div>
 
-      <!-- ✅ 로그인 문구 대신 -->
-      <div class="lock-title">황해해</div>
-
-      <div class="lock-row">
-        <input type="password" id="passwordInput" placeholder="비밀번호">
-        <button id="unlockBtn">확인</button>
-        <button id="hintBtn">힌트 보기</button>
-      </div>
-
-      <div class="lock-error" id="lockError">비밀번호가 틀렸습니다</div>
-      <div class="lock-hint" id="hintText">HAPPY BIRTHDAY</div>
-      <div class="lock-sub">Enter 키로도 입력할 수 있습니다</div>
+    <div class="lock-row">
+      <input type="password" id="passwordInput" placeholder="비밀번호">
+      <button id="unlockBtn">확인</button>
+      <button id="hintBtn">힌트 보기</button>
     </div>
+
+    <div class="lock-error" id="lockError">비밀번호가 틀렸습니다</div>
+    <div class="lock-hint" id="hintText">HAPPY BIRTHDAY</div>
+    <div class="lock-sub">Enter 키로도 입력할 수 있습니다</div>
   </div>
 </div>
 
 <!-- 바탕화면 -->
 <div class="desktop">
   <div class="center-btn">
-    <div class="click-ui" id="openBtn" role="button" tabindex="0">
+    <div class="click-ui" id="openBtn">
       <div class="mouse-cursor">🖱️</div>
       <div class="click-bubble">
         <div class="click-title">코코아톡 내용</div>
@@ -307,24 +272,23 @@ body{
   </div>
 </div>
 
-<!-- 코코아톡 팝업 -->
+<!-- 코코아톡 -->
 <div class="overlay" id="overlay">
   <div class="kokoa">
     <div class="close" id="closeBtn">✕</div>
-    <div class="kokoa-top"><img src="kokoa_top.png" alt=""></div>
-    <div class="kokoa-body"><img src="kokoa_chat_long.png" alt=""></div>
-    <div class="kokoa-bottom"><img src="kokoa_bottom.png" alt=""></div>
+    <div class="kokoa-top"><img src="./kokoa_top.png"></div>
+    <div class="kokoa-body"><img src="./kokoa_chat_long.png"></div>
+    <div class="kokoa-bottom"><img src="./kokoa_bottom.png"></div>
   </div>
 </div>
 
 <script>
-const PASSWORD = "0507";
+const PASSWORD = "0507"; // ✅ 비밀번호 변경
 
 const lockScreen = document.getElementById("lockScreen");
 const passwordInput = document.getElementById("passwordInput");
 const unlockBtn = document.getElementById("unlockBtn");
 const lockError = document.getElementById("lockError");
-
 const hintBtn = document.getElementById("hintBtn");
 const hintText = document.getElementById("hintText");
 
@@ -342,16 +306,13 @@ function unlock(){
     passwordInput.focus();
   }
 }
+
 unlockBtn.onclick = unlock;
 passwordInput.onkeydown = e => { if(e.key==="Enter") unlock(); };
 
 const overlay = document.getElementById("overlay");
-const openBtn = document.getElementById("openBtn");
-const closeBtn = document.getElementById("closeBtn");
-
-openBtn.onclick = () => overlay.classList.add("show");
-openBtn.onkeydown = (e) => { if(e.key==="Enter" || e.key===" ") overlay.classList.add("show"); };
-closeBtn.onclick = () => overlay.classList.remove("show");
+document.getElementById("openBtn").onclick = () => overlay.classList.add("show");
+document.getElementById("closeBtn").onclick = () => overlay.classList.remove("show");
 </script>
 
 </body>
